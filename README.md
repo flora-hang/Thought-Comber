@@ -1,5 +1,7 @@
 # Thought Comber
 
+[![CI](https://github.com/flora-hang/Thought-Comber/actions/workflows/ci.yml/badge.svg)](https://github.com/flora-hang/Thought-Comber/actions/workflows/ci.yml)
+
 A guided way to sort through how you're feeling. It follows the shape of a reflective conversation:
 
 1. **How have you been feeling recently?** You describe it in your own words.
@@ -12,6 +14,49 @@ It is a self-reflection tool, **not therapy or medical advice**. If you might ha
 Canada's 9-8-8 Suicide Crisis Helpline (call or text) and 911. Nothing you write is stored on disk or in a database.
 
 > Why it is built the way it is, with trade-offs and interview-style Q&A: see [DESIGN.md](DESIGN.md).
+
+## FAQ
+
+**What is Thought Comber?**
+A small web app that walks you through a guided reflection: how you're feeling, which emotion it is, what might be
+behind it, and what you think could help. It's a portfolio project built to show full-stack development and testing.
+
+**Is it therapy, or a replacement for professional help?**
+No. It is a self-reflection tool. It is not therapy, medical advice, or a diagnosis, and it hasn't been clinically
+validated. It can't replace a counsellor, doctor, or someone you trust.
+
+**What if I'm in crisis or thinking about harming myself?**
+Please reach out to a person right now. In Canada, call or text **9-8-8** (Suicide Crisis Helpline, free, 24/7), or call
+**911** if you are in danger. Elsewhere, findahelpline.com lists local services. The app also shows these details
+if it notices crisis language, but it can miss things. Don't rely on it.
+
+**Does it use AI?**
+No. It uses a fixed list of emotion words and rules, so it only recognises feelings it has words for. It never
+makes up advice: the ideas for what could help always come from you.
+
+**Is what I write saved or shared?**
+Sessions are kept in the server's memory only, expire after 60 idle minutes, and can be deleted with "Start over".
+Nothing is written to a database or disk, and request text is not logged. If you run your own copy, you control it.
+
+**Which feelings does it recognise?**
+Sadness, anxiety, anger, frustration, guilt, shame, loneliness, overwhelm, disappointment, fear, exhaustion,
+jealousy and numbness. If it can't tell, it asks you to say it in a word or two.
+
+**Which languages does it support?**
+English only for now.
+
+**Why rule-based instead of an AI model?**
+Privacy (your words never go to a third party), predictable behaviour, and exact tests. The trade-off is less
+flexibility. See [DESIGN.md](DESIGN.md) for the full reasoning.
+
+**How do I run it or test it?**
+See "Run it" and "Test it" above. Tests run automatically on GitHub for every change.
+
+**Can I suggest an improvement or report a problem?**
+Yes: open an issue on this repository.
+
+**Who made it?**
+Flora Hang, with an AI coding assistant. She directed the design; see DESIGN.md.
 
 ## Stack
 

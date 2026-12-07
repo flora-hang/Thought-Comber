@@ -9,7 +9,9 @@
     "test": "ng test --watch=false --browsers=ChromeHeadlessCI",
     "test:watch": "ng test",
     "e2e": "playwright test",
-    "e2e:fullstack": "E2E_FULLSTACK=1 playwright test e2e/fullstack.spec.ts"
+    "e2e:fullstack": "E2E_FULLSTACK=1 playwright test e2e/fullstack.spec.ts",
+    "test:worker": "node --test worker/index.test.mjs",
+    "deploy": "ng build && wrangler deploy"
   },
   "dependencies": {
     "@angular/animations": "^18.2.0",
@@ -35,6 +37,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
-    "typescript": "~5.5.2"
+    "typescript": "~5.5.2",
+    "wrangler": "^4.0.0"
   }
 }

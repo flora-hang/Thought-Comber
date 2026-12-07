@@ -97,6 +97,24 @@ cd frontend && npm run e2e                 # against a mocked API, no back end n
 cd frontend && npm run e2e:fullstack       # against the real Spring Boot server
 ```
 
+## Deploy
+
+The front end runs on Cloudflare (static files plus a tiny Worker); the Spring Boot back end runs on Render.
+The Worker forwards `/api/*` calls to the back end, so the browser only ever talks to one address.
+
+1. **Back end on Render.** Sign in to [render.com](https://render.com) with GitHub, choose *New > Blueprint*, and pick
+   this repo. It reads `render.yaml` and builds `backend/Dockerfile`. Note the address it gives you, such as
+   `https://thought-comber-api.onrender.com` (the free plan sleeps when idle, so the first request can take ~30 s).
+2. **Point the Worker at it.** Put that address in `frontend/wrangler.jsonc` as `BACKEND_URL`.
+3. **Front end on Cloudflare.**
+   ```bash
+   cd frontend
+   npm install
+   npx wrangler login      # first time only
+   npm run deploy
+   ```
+   `wrangler.jsonc` serves it at `thought.scoretosound.com`. Delete the `routes` block to use a free `*.workers.dev` address.
+
 ## API
 
 | Method | Path | Purpose | Errors |

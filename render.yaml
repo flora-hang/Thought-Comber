@@ -1,0 +1,10 @@
+# Render "Blueprint": describes the back-end web service so it can be created in one click.
+services:
+  - type: web
+    name: thought-comber-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true

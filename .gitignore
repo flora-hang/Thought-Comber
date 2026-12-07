@@ -1,0 +1,14 @@
+# Java / Maven
+backend/target/
+*.class
+# Node / Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

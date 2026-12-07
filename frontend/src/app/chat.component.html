@@ -1,0 +1,67 @@
+<section class="chat" aria-label="Reflection conversation">
+  <ol class="steps" aria-label="Progress">
+    @for (step of steps; track step.stage; let i = $index) {
+      <li
+        data-testid="step"
+        [class.done]="i < stepIndex()"
+        [class.current]="i === stepIndex()"
+        [attr.aria-current]="i === stepIndex() ? 'step' : null"
+      >
+        {{ step.label }}
+      </li>
+    }
+  </ol>
+
+  @if (session()?.crisis) {
+    <div class="crisis" role="alert" data-testid="crisis-banner">{{ session()?.crisisMessage }}</div>
+  }
+
+  <div class="log" #log role="log" aria-live="polite" data-testid="log">
+    @for (m of session()?.messages ?? []; track $index) {
+      <p class="msg" [class.user]="m.role === 'user'" [class.assistant]="m.role === 'assistant'" data-testid="message">{{ m.text }}</p>
+    }
+    @if (loading()) {
+      <p class="msg assistant typing" data-testid="loading" aria-label="Working">…</p>
+    }
+  </div>
+
+  @if (error()) {
+    <div class="error" role="alert" data-testid="error">
+      <span>{{ error() }}</span>
+      @if (!session()) {
+        <button type="button" data-testid="retry" (click)="begin()">Try again</button>
+      }
+    </div>
+  }
+
+  @if (session() && !session()!.complete) {
+    <form class="composer" (submit)="onSubmit($event)">
+      <label for="answer" class="sr-only">Your answer</label>
+      <textarea
+        id="answer"
+        #input
+        data-testid="input"
+        rows="3"
+        placeholder="Type your answer…"
+        [value]="draft()"
+        [maxLength]="maxLength"
+        [disabled]="loading()"
+        (input)="onInput($event)"
+        (keydown)="onKeydown($event)"
+      ></textarea>
+      <div class="row">
+        <span class="counter" data-testid="counter" [class.warn]="draft().length > maxLength - 100">
+          {{ draft().length }}/{{ maxLength }}
+        </span>
+        <button type="submit" data-testid="send" [disabled]="!canSend()">Send</button>
+      </div>
+    </form>
+  }
+
+  <div class="footer">
+    <button type="button" class="secondary" data-testid="start-over" [disabled]="loading()" (click)="startOver()">
+      Start over
+    </button>
+    <p class="disclaimer" data-testid="disclaimer">{{ session()?.disclaimer }}</p>
+  </div>
+</section>
